@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delhi Business Swift - Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .step-active {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+        }
+        .step-inactive {
+            background-color: #e5e7eb; /* gray-200 */
+            color: #4b5563; /* gray-600 */
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 32px;
+            bottom: 0;
+            width: 2px;
+            background-color: #d1d5db; /* gray-300 */
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <svg class="h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                    </svg>
+                    <span class="ml-2 text-xl font-bold text-gray-800">Delhi Business Swift</span>
+                </div>
+                <div id="header-right" class="hidden items-center space-x-4">
+                     <div class="relative">
+                        <svg class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                    </div>
+                    <div id="profile-icon" class="flex items-center space-x-2 cursor-pointer">
+                        <span id="business-name-header" class="font-semibold text-gray-700"></span>
+                        <img class="h-8 w-8 rounded-full" src="https://placehold.co/100x100/e2e8f0/4a5568?text=B" alt="Business Logo">
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app" class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Onboarding Screen -->
+        <div id="onboardingScreen">
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md">
+                <h1 class="text-2xl font-bold text-center mb-2">Welcome to Delhi Business Swift</h1>
+                <p class="text-gray-600 text-center mb-6">Let's get your personalized dashboard set up. Tell us about your business.</p>
+                <form id="onboardingForm" class="space-y-6">
+                    <div>
+                        <label for="businessName" class="block text-sm font-medium text-gray-700">Business Name</label>
+                        <input type="text" id="businessName" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Acme Innovations Pvt. Ltd." required>
+                    </div>
+                    <div>
+                        <label for="industry" class="block text-sm font-medium text-gray-700">What is your Industry?</label>
+                        <select id="industry" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <option>Restaurants & Cafes</option>
+                            <option selected>Small Scale Manufacturing</option>
+                            <option>IT Services</option>
+                            <option>Retail/Trading</option>
+                            <option>Tourism & Hospitality</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="scale" class="block text-sm font-medium text-gray-700">What is your Business Scale?</label>
+                        <select id="scale" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                            <option>Micro (up to ₹1 Cr)</option>
+                            <option selected>Small (up to ₹10 Cr)</option>
+                            <option>Medium (up to ₹50 Cr)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pincode" class="block text-sm font-medium text-gray-700">Primary Pincode</label>
+                        <input type="text" id="pincode" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 110020" required>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="terms" type="checkbox" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" required>
+                        <label for="terms" class="ml-2 block text-sm text-gray-900">I agree to the <a href="#" class="font-medium text-blue-600 hover:text-blue-500">Terms of Service</a></label>
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Create My Dashboard
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboardScreen" class="hidden">
+            <h1 id="dashboard-header" class="text-3xl font-bold text-gray-900 mb-6"></h1>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column: Action Items & Applications -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Action Items Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">My Action Items</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+                                <div>
+                                    <p class="font-semibold text-red-800">Apply for Shop & Establishment Act Registration</p>
+                                    <p class="text-sm text-red-600">This is mandatory for your business type.</p>
+                                </div>
+                                <button onclick="showApplicationScreen()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-md shadow-sm">Start Application</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-orange-50 border-l-4 border-orange-500 rounded-r-lg">
+                                <div>
+                                    <p class="font-semibold text-orange-800">Monthly GST Return (GSTR-3B)</p>
+                                    <p class="text-sm text-orange-600">Due in 4 days.</p>
+                                </div>
+                                <button class="px-4 py-2 text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 rounded-md shadow-sm">File Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Applications Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h2 class="text-xl font-bold mb-4">My Applications</h2>
+                        <div class="space-y-4">
+                            <!-- Application 1 -->
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                                    <p class="font-semibold">FSSAI License Application</p>
+                                    <span class="mt-2 sm:mt-0 text-sm font-medium text-yellow-800 bg-yellow-100 px-2 py-1 rounded-full">In Progress</span>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="text-sm text-gray-500 mb-1">Status: Under Review by Food Safety Officer</p>
+                                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                        <div class="bg-yellow-400 h-2.5 rounded-full" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                                <button onclick="showTrackingScreen()" class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">View Details &rarr;</button>
+                            </div>
+                            <!-- Application 2 -->
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                                    <p class="font-semibold">Trade License Application</p>
+                                    <span class="mt-2 sm:mt-0 text-sm font-medium text-green-800 bg-green-100 px-2 py-1 rounded-full">Approved</span>
+                                </div>
+                                <p class="mt-3 text-sm text-gray-500">Your license has been approved and issued.</p>
+                                <button class="mt-4 text-sm font-medium text-blue-600 hover:text-blue-800">Download Certificate &darr;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Opportunity Finder -->
+                <div class="lg:col-span-1">
+                    <div class="bg-blue-50 border-2 border-dashed border-blue-200 p-6 rounded-xl">
+                        <h2 class="text-xl font-bold mb-4 text-blue-900">AI Opportunity Finder</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <p class="font-semibold text-blue-800">New Recommendation!</p>
+                                <p class="mt-2 text-sm text-gray-600">Based on your profile as a Small Scale Manufacturing unit, you may be eligible for the <strong>"Scheme of Fund for Regeneration of Traditional Industries (SFURTI)"</strong>.</p>
+                                <p class="mt-2 text-sm text-gray-600">This scheme provides financial support for infrastructure and technology upgrades.</p>
+                                <div class="mt-4 flex space-x-2">
+                                    <button class="flex-1 px-3 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm">Learn & Apply</button>
+                                    <button class="flex-1 px-3 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md">Dismiss</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Application Screen -->
+        <div id="applicationScreen" class="hidden">
+             <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-md">
+                <h1 class="text-2xl font-bold mb-2">Shop & Establishment Act Registration</h1>
+                <p class="text-gray-500 mb-6">Follow the steps to complete your application.</p>
+                
+                <!-- Step Indicator -->
+                <div class="flex items-center justify-center mb-8">
+                    <div id="step-1" class="step-active flex items-center justify-center w-10 h-10 rounded-full font-bold">1</div>
+                    <div class="flex-auto border-t-2 border-gray-300 mx-4"></div>
+                    <div id="step-2" class="step-inactive flex items-center justify-center w-10 h-10 rounded-full font-bold">2</div>
+                    <div class="flex-auto border-t-2 border-gray-300 mx-4"></div>
+                    <div id="step-3" class="step-inactive flex items-center justify-center w-10 h-10 rounded-full font-bold">3</div>
+                    <div class="flex-auto border-t-2 border-gray-300 mx-4"></div>
+                    <div id="step-4" class="step-inactive flex items-center justify-center w-10 h-10 rounded-full font-bold">4</div>
+                </div>
+
+                <!-- Step Content -->
+                <div id="step-content" class="space-y-6">
+                    <!-- Step 1 Content -->
+                    <div id="step-1-content">
+                        <h3 class="text-lg font-semibold mb-4">Step 1: Business Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Business Name</label>
+                                <input type="text" id="appName" class="mt-1 block w-full bg-gray-100 rounded-md border-gray-300 shadow-sm" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Business Address</label>
+                                <input type="text" value="123 Industrial Area, Okhla, New Delhi" class="mt-1 block w-full bg-gray-100 rounded-md border-gray-300 shadow-sm" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Nature of Business</label>
+                                <input type="text" value="Small Scale Manufacturing" class="mt-1 block w-full bg-gray-100 rounded-md border-gray-300 shadow-sm" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Other steps would be added here -->
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="mt-8 flex justify-between">
+                    <button onclick="showDashboard()" class="px-6 py-2 text-sm font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 rounded-md">Back to Dashboard</button>
+                    <button class="px-6 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm">Save and Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Screen -->
+        <div id="trackingScreen" class="hidden">
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md">
+                <h1 class="text-2xl font-bold">Tracking: FSSAI License Application</h1>
+                <p class="text-gray-500 mb-8">ID: #DEL-8465-2025</p>
+
+                <div class="relative space-y-8">
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item pl-10 relative">
+                        <div class="absolute left-0 flex items-center justify-center w-6 h-6 bg-green-500 rounded-full text-white">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <p class="font-semibold">Application Submitted</p>
+                        <p class="text-sm text-gray-500">August 1, 2025, 11:30 AM</p>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item pl-10 relative">
+                        <div class="absolute left-0 flex items-center justify-center w-6 h-6 bg-green-500 rounded-full text-white">
+                           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <p class="font-semibold">Payment Received & Verified</p>
+                        <p class="text-sm text-gray-500">August 1, 2025, 11:35 AM</p>
+                    </div>
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item pl-10 relative">
+                        <div class="absolute left-0 flex items-center justify-center w-6 h-6 bg-yellow-500 rounded-full text-white animate-pulse">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <p class="font-semibold">Under Review by Food Safety Officer</p>
+                        <p class="text-sm text-gray-500">Assigned to Officer: R. Gupta</p>
+                        <p class="mt-2 p-3 bg-yellow-50 text-yellow-800 text-sm rounded-md">You will be notified of any updates. Expected response by August 10, 2025.</p>
+                    </div>
+                     <!-- Timeline Item 4 -->
+                    <div class="timeline-item pl-10 relative">
+                        <div class="absolute left-0 flex items-center justify-center w-6 h-6 bg-gray-300 rounded-full text-gray-600"></div>
+                        <p class="font-semibold text-gray-400">Approval / Rejection</p>
+                    </div>
+                     <!-- Timeline Item 5 -->
+                    <div class="timeline-item pl-10 relative">
+                        <div class="absolute left-0 flex items-center justify-center w-6 h-6 bg-gray-300 rounded-full text-gray-600"></div>
+                        <p class="font-semibold text-gray-400">Certificate Issued</p>
+                    </div>
+                </div>
+                <div class="mt-8">
+                     <button onclick="showDashboard()" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- DOM Elements ---
+        const onboardingScreen = document.getElementById('onboardingScreen');
+        const dashboardScreen = document.getElementById('dashboardScreen');
+        const applicationScreen = document.getElementById('applicationScreen');
+        const trackingScreen = document.getElementById('trackingScreen');
+        
+        const onboardingForm = document.getElementById('onboardingForm');
+        const businessNameInput = document.getElementById('businessName');
+        
+        const headerRight = document.getElementById('header-right');
+        const businessNameHeader = document.getElementById('business-name-header');
+        const dashboardHeader = document.getElementById('dashboard-header');
+        const appNameInput = document.getElementById('appName');
+
+        // --- State ---
+        let businessData = {};
+
+        // --- Functions to switch screens ---
+        function showScreen(screenToShow) {
+            onboardingScreen.classList.add('hidden');
+            dashboardScreen.classList.add('hidden');
+            applicationScreen.classList.add('hidden');
+            trackingScreen.classList.add('hidden');
+            screenToShow.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showDashboard() {
+            showScreen(dashboardScreen);
+        }
+
+        function showApplicationScreen() {
+            appNameInput.value = businessData.name;
+            showScreen(applicationScreen);
+        }
+
+        function showTrackingScreen() {
+            showScreen(trackingScreen);
+        }
+
+        // --- Event Listeners ---
+        onboardingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            businessData = {
+                name: businessNameInput.value,
+                industry: document.getElementById('industry').value,
+                scale: document.getElementById('scale').value,
+                pincode: document.getElementById('pincode').value
+            };
+            
+            // Update UI with business name
+            businessNameHeader.textContent = businessData.name;
+            dashboardHeader.textContent = `Good Afternoon, ${businessData.name}`;
+            headerRight.classList.remove('hidden');
+            headerRight.classList.add('flex');
+
+            // Show the dashboard
+            showDashboard();
+        });
+
+        // --- Initial State ---
+        // Initially, only the onboarding screen is visible
+        showScreen(onboardingScreen);
+
+    </script>
+
+</body>
+</html>
